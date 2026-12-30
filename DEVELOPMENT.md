@@ -68,6 +68,24 @@ python -m unittest test_tracker
 The preview check exercises both layouts and trip controls without modifying
 demo history. Screenshots go under `build/`.
 
+## Continuous integration
+
+The required GitHub Actions check, **Tests and lint**, runs on macOS with
+Python 3.13 and Clang. It runs the tracker unit tests against the shared C++
+implementation and checks Python syntax and fatal errors with Ruff. It does
+not run the graphical preview or build the Windows CE package.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m ruff check --select E9,F63,F7,F82 .
+python -m unittest test_tracker
+```
+
+Pull requests to `main` require this check, resolved review threads and one
+code-owner approval. `.github/CODEOWNERS` assigns all files to `@f0x052`, who
+can bypass the approval ruleset through a pull request, but not the CI or
+default-branch deletion/force-push protections.
+
 ## Read-only vehicle input
 
 The [XC90 catalog](https://github.com/OBDb/Volvo-XC90/blob/main/signalsets/v3/default.json)
