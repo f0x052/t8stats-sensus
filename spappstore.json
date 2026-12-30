@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "name": "t8stats-sensus",
+  "discoverable": false,
+  "apps": [
+    {
+      "id": "0x000000E7",
+      "name": "t8stats-sensus",
+      "version": "0.3.1",
+      "versionCode": 4,
+      "summary": "Experimental petrol and electricity consumption tracker for Volvo T8 Sensus. No live vehicle-data provider; not tested in a car.",
+      "author": "f0x052",
+      "url": "packages/0x000000E7-0.3.1.zip",
+      "size": 26601,
+      "sha256": "7cb9510399c62a28c057a665bd4264921526a15775d22dc8ae56e7ceeb0efd4a",
+      "page": "pages/0x000000E7/README.md",
+      "changes": "pages/0x000000E7/CHANGELOG.md"
+    }
+  ]
+}
