@@ -1,7 +1,8 @@
-"""Mac binding to the same tracker compiled into the IHU executable."""
+"""macOS/Linux binding to the same tracker compiled into the IHU executable."""
 import ctypes as c
 from pathlib import Path
 import subprocess
+import sys
 
 HERE = Path(__file__).resolve().parent
 
@@ -16,12 +17,14 @@ class Reading(c.Structure):
 
 
 def load_tracker():
-    library = HERE / "build" / "tracker.dylib"
+    macos = sys.platform == "darwin"
+    library = HERE / "build" / ("tracker.dylib" if macos else "tracker.so")
+    flags = ["-dynamiclib"] if macos else ["-shared", "-fPIC"]
     source = HERE / "view" / "tracker.cpp"
     library.parent.mkdir(exist_ok=True)
     if not library.exists() or library.stat().st_mtime < max(
             source.stat().st_mtime, source.with_suffix(".h").stat().st_mtime):
-        subprocess.run(["clang++", "-std=c++14", "-dynamiclib", str(source), "-o", str(library)],
+        subprocess.run(["clang++", "-std=c++14", *flags, str(source), "-o", str(library)],
                        check=True)
     lib = c.CDLL(str(library))
     lib.sample.argtypes = (c.c_uint, c.POINTER(Sample))
