@@ -21,30 +21,51 @@ has not been tested in a car.** Only the macOS preview supplies simulated readin
 
 ## Status and compatibility
 
-The source configuration declares version **0.3.1**, version code **4**, and
-package ID **0x000000E7**. The ID is a development placeholder, not a reserved ID:
-verify it is unused on the target unit before installation. Package-manifest
-verification is pending access to the release archive.
+The package manifest declares build version **v0.3.1**, application version
+code **4**, and package ID **0x000000E7**, matching the source configuration.
+The catalog display name remains `t8stats-sensus`; the manifest's application
+name is `T8StatsSensus`. The ID is a development placeholder, not a reserved ID:
+verify it is unused on the target unit before installation.
 
 The native target is Windows CE 7 ARM with Qt 5.1 on SPA Sensus. No specific IHU
-version is claimed as tested or compatible. Unofficial software can damage a
+version is claimed as tested or compatible. The manifest declares
+`IhuGenerations = "ALL"`; the catalog omits `ihu` to apply no generation filter,
+not to assert tested compatibility. Unofficial software can damage a
 head unit; test only while parked. No vehicle controls, background service or
 network-permission changes are included.
 
-The catalog package download is not yet available. For the separate experimental
-USB installation route, consult the source's precautions before attempting an
+The catalog references a ZIP containing the app files at its root, ready for
+SPAppstore's package-layout checks. This is not a USB VBF. For the separate
+experimental USB installation route, consult the source's precautions before attempting an
 installation. USB software part numbers and two-letter update versions are not
 proof of compatibility. Units requiring signed packages are unsupported.
 
+## Package provenance
+
+The supplied `T8StatsSensus-pkg.zip` is 26,050 bytes, with SHA-256:
+
+```text
+6989d7b32a3b88ea8e37d1de393856aef8fd1a34c479ded1cf073de8887bfbb3
+```
+
+It contains a wrapping `pkg/` directory. The mirrored
+[`0x000000E7-0.3.1.zip`](../../packages/0x000000E7-0.3.1.zip) removes only that
+directory prefix to meet SPAppstore's root-manifest requirement. Every file's
+contents, including the executable, manifest, QML, icons and license notices,
+are byte-identical to the supplied archive. The mirrored ZIP is 26,601 bytes,
+with SHA-256:
+
+```text
+7cb9510399c62a28c057a665bd4264921526a15775d22dc8ae56e7ceeb0efd4a
+```
+
+No package code was executed during inspection, and no files were rebuilt.
+
 ## Source and notices
 
-This page summarizes the
-[README](https://git.home.redfoxstudio.sk/fox/t8stats-sensus/src/commit/a8eb9ccee1010cb8bd56411f76d9721201550fa3/README.md)
-and
-[development notes and installation precautions](https://git.home.redfoxstudio.sk/fox/t8stats-sensus/src/commit/a8eb9ccee1010cb8bd56411f76d9721201550fa3/DEVELOPMENT.md)
-at the commit used for the
-[experimental release](https://git.home.redfoxstudio.sk/fox/t8stats-sensus/releases/tag/ci-a8eb9ccee1010cb8bd56411f76d9721201550fa3).
-Source links may require access to that Forgejo server.
+This page summarizes the source project's `README.md`, `DEVELOPMENT.md` and
+`app.conf` at commit `a8eb9ccee1010cb8bd56411f76d9721201550fa3`, used for
+experimental release `ci-a8eb9ccee1010cb8bd56411f76d9721201550fa3`.
 
 The app uses the [PolyForm Noncommercial 1.0.0 license](https://polyformproject.org/licenses/noncommercial/1.0.0/).
 Its native shell and build tools are adapted from
