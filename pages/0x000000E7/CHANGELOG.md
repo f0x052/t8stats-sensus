@@ -1,5 +1,17 @@
 # t8stats-sensus changelog
 
+## 0.1.11 - updated build
+
+- Update to the user-supplied build with manifest `BuildVersion = "v0.1.11"`
+  and `ApplicationVersion = 5`. Package ID remains `0x000000E7`.
+- The display version was revised from `0.3.1` to `0.1.11`; the higher version
+  code `5` makes this the newer build for SPAppstore updates.
+- Compared with the previous package, the manifest and executable changed;
+  QML, icons and license notices are unchanged. No additional feature changes
+  are inferred from the binary.
+- Repackage the new ZIP at the archive root without changing any supplied file
+  contents. Only the current build is distributed in this catalog.
+
 ## 0.3.1 - experimental source snapshot
 
 Source version code: **4**. Release tag:
