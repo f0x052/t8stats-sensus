@@ -21,8 +21,8 @@ has not been tested in a car.** Only the macOS preview supplies simulated readin
 
 ## Status and compatibility
 
-The package manifest declares build version **v0.3.1**, application version
-code **4**, and package ID **0x000000E7**, matching the source configuration.
+The package manifest declares build version **v0.1.11**, application version
+code **5**, and package ID **0x000000E7**.
 The catalog display name remains `t8stats-sensus`; the manifest's application
 name is `T8StatsSensus`. The ID is a development placeholder, not a reserved ID:
 verify it is unused on the target unit before installation.
@@ -42,30 +42,32 @@ proof of compatibility. Units requiring signed packages are unsupported.
 
 ## Package provenance
 
-The supplied `T8StatsSensus-pkg.zip` is 26,050 bytes, with SHA-256:
+The supplied `T8StatsSensus-pkg_v0.1.11.zip` is 26,051 bytes, with SHA-256:
 
 ```text
-6989d7b32a3b88ea8e37d1de393856aef8fd1a34c479ded1cf073de8887bfbb3
+4db2e084d42cb446734f480ba8fca07c073571cd18b2a2e710afff8bd9d05a0c
 ```
 
 It contains a wrapping `pkg/` directory. The mirrored
-[`0x000000E7-0.3.1.zip`](../../packages/0x000000E7-0.3.1.zip) removes only that
+[`0x000000E7-0.1.11.zip`](../../packages/0x000000E7-0.1.11.zip) removes only that
 directory prefix to meet SPAppstore's root-manifest requirement. Every file's
 contents, including the executable, manifest, QML, icons and license notices,
-are byte-identical to the supplied archive. The mirrored ZIP is 26,601 bytes,
+are byte-identical to the supplied archive. The mirrored ZIP is 26,602 bytes,
 with SHA-256:
 
 ```text
-7cb9510399c62a28c057a665bd4264921526a15775d22dc8ae56e7ceeb0efd4a
+16b4dcd9ce91d428fa62f5581a0a20e08ba5d9adba3487bf6fdc907391765450
 ```
 
 No package code was executed during inspection, and no files were rebuilt.
 
 ## Source and notices
 
-This page summarizes the source project's `README.md`, `DEVELOPMENT.md` and
+The feature overview summarizes the source project's `README.md`, `DEVELOPMENT.md` and
 `app.conf` at commit `a8eb9ccee1010cb8bd56411f76d9721201550fa3`, used for
 experimental release `ci-a8eb9ccee1010cb8bd56411f76d9721201550fa3`.
+Current package identity and version were read from the supplied 0.1.11 archive;
+no source commit has been established for that newer build.
 
 The app uses the [PolyForm Noncommercial 1.0.0 license](https://polyformproject.org/licenses/noncommercial/1.0.0/).
 Its native shell and build tools are adapted from
