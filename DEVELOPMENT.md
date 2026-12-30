@@ -72,11 +72,21 @@ demo history. Screenshots go under `build/`.
 
 The required GitHub Actions check, **Tests and lint**, runs on `ubuntu-latest` with
 Python 3.13 and Clang. It runs the tracker unit tests against the shared C++
-implementation and checks Python syntax and fatal errors with Ruff. It does
-not run the graphical preview or compile the Windows CE executable. It also
-exercises VBF packaging with fixture files and verifies their installed layout.
+implementation and checks Python syntax and fatal errors with Ruff. Pull request
+checks do not run the graphical preview or compile the Windows CE executable.
+They exercise VBF packaging with fixture files and verify their installed layout.
 The tracker binding builds a `.so` shared library on Linux and retains the
 `.dylib` build for the macOS preview.
+
+After a merge to `main`, the separate **Build USB package** job runs only if
+checks succeeded. It adapts the reference app's Ubuntu, Zig-cache and artifact
+upload pattern, but does not run on pull requests. `requirements-build.txt`
+installs only the pinned Zig toolchain, without the desktop Qt dependencies.
+New pushes cancel superseded PR runs, but do not interrupt a running main build.
+The job reads `USBVersion` from `app.conf` and passes it to `build.py usb`.
+The initial `AA` matches the upstream example; change it deliberately as needed
+for the car, not automatically on every CI run. The native app folder and VBF
+are uploaded as a commit-named Actions artifact retained for seven days.
 
 ```sh
 python -m pip install -r requirements-dev.txt

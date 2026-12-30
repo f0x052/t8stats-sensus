@@ -1,2 +1,2 @@
 PySide6-Essentials==6.12.1
-ziglang==0.17.1
+-r requirements-build.txt

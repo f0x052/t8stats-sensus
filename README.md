@@ -46,6 +46,15 @@ details, trip history, diagnostics and the vehicle data interface.
 
 ## USB installation package
 
+GitHub Actions builds and uploads the app folder and VBF **only after a merge
+to `main` and successful checks**, not from pull requests. Download them from
+the merged commit's **CI** run under **Artifacts**; they are retained for seven
+days. `USBVersion` in `app.conf` supplies the two-letter USB version and must be
+chosen for your car before installation. It starts at `AA`, following the
+referenced app's example; it is not automatically incremented.
+
+For a manual build from a merged checkout:
+
 ```sh
 python build.py usb AB
 ```
