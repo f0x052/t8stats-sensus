@@ -70,7 +70,7 @@ demo history. Screenshots go under `build/`.
 
 ## Continuous integration
 
-The required GitHub Actions check, **Tests and lint**, runs on Ubuntu 24.04 with
+The required GitHub Actions check, **Tests and lint**, runs on `ubuntu-latest` with
 Python 3.13 and Clang. It runs the tracker unit tests against the shared C++
 implementation and checks Python syntax and fatal errors with Ruff. It does
 not run the graphical preview or build the Windows CE package.
