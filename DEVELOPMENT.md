@@ -70,10 +70,12 @@ demo history. Screenshots go under `build/`.
 
 ## Continuous integration
 
-The required GitHub Actions check, **Tests and lint**, runs on macOS with
+The required GitHub Actions check, **Tests and lint**, runs on Ubuntu 24.04 with
 Python 3.13 and Clang. It runs the tracker unit tests against the shared C++
 implementation and checks Python syntax and fatal errors with Ruff. It does
 not run the graphical preview or build the Windows CE package.
+The tracker binding builds a `.so` shared library on Linux and retains the
+`.dylib` build for the macOS preview.
 
 ```sh
 python -m pip install -r requirements-dev.txt
