@@ -1,15 +1,7 @@
-name: Runner availability check
-
-on:
-  pull_request:
-    branches: [main]
-
-permissions: {}
+on: pull_request
 
 jobs:
   runner-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
-      - name: Confirm runner assignment
-        run: echo "Runner assigned successfully"
+      - run: echo ok
