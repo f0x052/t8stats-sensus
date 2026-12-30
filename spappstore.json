@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": "t8stats-sensus",
+  "discoverable": false,
+  "apps": [
+    {
+      "id": "t8stats-sensus",
+      "name": "t8stats-sensus",
+      "summary": "Driving statistics for Volvo T8s with Sensus",
+      "author": "f0x052"
+    }
+  ]
+}
