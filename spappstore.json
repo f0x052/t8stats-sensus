@@ -6,8 +6,10 @@
     {
       "id": "t8stats-sensus",
       "name": "t8stats-sensus",
-      "summary": "Driving statistics for Volvo T8s with Sensus",
-      "author": "f0x052"
+      "summary": "Experimental petrol and electricity consumption tracker for Volvo T8 Sensus. No live vehicle-data provider; not tested in a car.",
+      "author": "f0x052",
+      "page": "pages/0x000000E7/README.md",
+      "changes": "pages/0x000000E7/CHANGELOG.md"
     }
   ]
 }
