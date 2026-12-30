@@ -2,6 +2,24 @@
 
 `LICENSE.md` covers this project's own code. These parts keep their own licences.
 
+## USB VBF packaging (`ihu/vbf.py`)
+
+Adapted from `ihu/vbf.py` in
+[Sensus-CarPlay-Core revision 4a2a4472beaddcebf965c904a5e8ebe85936e5bf](https://github.com/nis057489/Sensus-CarPlay-Core/blob/4a2a4472beaddcebf965c904a5e8ebe85936e5bf/ihu/vbf.py),
+originally SPAppstore's file-deployment VBF tool by aaayd. The upstream tool
+credits madboydwg's [vbf-usb-pack](https://github.com/madboydwg/vbf-usb-pack)
+for the container layout.
+
+Licensed under [PolyForm Noncommercial 1.0.0](LICENSE.md):
+<https://polyformproject.org/licenses/noncommercial/1.0.0/>.
+
+Required Notice: Copyright (c) 2026 aaayd (https://github.com/aaayd)
+
+The local changes add provenance and licence notices, clarify the help text,
+and require ASCII digits and full-string matches for the CLI's part number
+and version letters. The deployment layout and compression follow the pinned
+upstream implementation.
+
 ## CA list (`cacert.pem` in the package)
 
 Mozilla's list of certificate authorities, under the Mozilla Public License 2.0: <https://www.mozilla.org/MPL/2.0/>.

@@ -62,7 +62,7 @@ electric, charging and petrol samples. Its history is local to `build/demo-trips
 
 ```sh
 python preview.py --check
-python -m unittest test_tracker
+python -m unittest
 ```
 
 The preview check exercises both layouts and trip controls without modifying
@@ -73,14 +73,15 @@ demo history. Screenshots go under `build/`.
 The required GitHub Actions check, **Tests and lint**, runs on `ubuntu-latest` with
 Python 3.13 and Clang. It runs the tracker unit tests against the shared C++
 implementation and checks Python syntax and fatal errors with Ruff. It does
-not run the graphical preview or build the Windows CE package.
+not run the graphical preview or compile the Windows CE executable. It also
+exercises VBF packaging with fixture files and verifies their installed layout.
 The tracker binding builds a `.so` shared library on Linux and retains the
 `.dylib` build for the macOS preview.
 
 ```sh
 python -m pip install -r requirements-dev.txt
 python -m ruff check --select E9,F63,F7,F82 .
-python -m unittest test_tracker
+python -m unittest
 ```
 
 Pull requests to `main` require this check, resolved review threads and one
@@ -139,12 +140,59 @@ name and `[store]` shell log prefix are retained from upstream.
 not a reserved ID. Verify it is unused before installation. Edit `app.conf` for
 identity and versions; increment `Version` for every release.
 
+Each native build regenerates `build/pkg/` so old generated files are not shipped.
 To publish through Homebrew, use SPAppstore's `tools/repo-tool.py` with
 `build/pkg/` as the app folder. Persistent settings belong in the sibling `data`
-folder, not in `app`. This starter intentionally has no USB/VBF firmware installer,
-background service, vehicle controls or network permission changes.
+folder, not in `app`. No background service, vehicle controls or network
+permission changes are included.
 
 Unofficial software can damage a head unit. Test only while parked.
+
+## USB installation
+
+The additional `usb` target follows the app-only deployment format used by
+[Sensus Fullscreen CarPlay](https://github.com/nis057489/Sensus_Fullscreen_Carplay).
+It builds the native package first, then wraps its files and the two system
+icon slots into one VBF using `ihu/vbf.py`:
+
+```sh
+python build.py usb AB
+# Optional alternative USB software part number:
+python build.py usb AC 32218469
+# Inspect and verify the resulting file:
+python ihu/vbf.py info build/usb/T8StatsS_v0.3.1.vbf
+```
+
+The version in the output filename comes from `VersionName` in `app.conf`.
+The VBF header's version letters are separate: `AB` and `AC` above are examples,
+not a claim that those versions are suitable for your car. The head unit may
+skip an already-installed version. Follow the referenced app's conservative
+recommendation to use higher letters for each installation, including after
+other community USB apps using the same software part number. No automatic
+version selection is attempted.
+
+`31667039` is the upstream default USB software part number, not this app's
+`PackageID` or manifest `PartNumber`. Acceptance depends on the head unit and its
+software. Verify the unit, accepted part number and update version first.
+The development `PackageID` (`0x000000E7`) must be unused; changing it changes
+the app's installation and data directories.
+
+For a compatible unit, copy only the intended VBF to the root of a FAT32 USB
+stick. Flush and safely eject the stick, reinsert it and compare its file hash
+with the source before installation. The unit should offer a Gracenote update.
+Follow the referenced app's procedure, including leaving the stick inserted
+while locking the car and waiting 4-5 minutes after installation, then checking
+that the app is present before removing it. Do not treat an unexpected update
+prompt or a generated VBF as proof of compatibility.
+
+The package targets this app's `HDD3\Qt\<PackageID>\app` folder and its two
+icons under `SD\Qt`. Its descriptor does not target trip-history files; it
+includes only a placeholder in the sibling `data` directory. It does not include OEM
+firmware, signing keys or signature bypasses. Units requiring signed packages
+are unsupported. The VBF is checked locally for CRCs, offsets, sizes and
+byte-for-byte payload preservation before it is written, but **installation
+and runtime behaviour remain untested on hardware**. No live telemetry
+provider has been added.
 
 ## Provenance and licence
 
@@ -159,3 +207,6 @@ Include that notice with distributions containing the SDK or substantial
 portions of it. The upstream `THIRD-PARTY.md` also lists BearSSL and CA roots,
 which T8StatsSensus does not bundle.
 The simple H icon is generated locally by `build.py`.
+
+The VBF tool is adapted from SPAppstore via Sensus-CarPlay-Core; its pinned
+source and licence are recorded in `THIRD-PARTY.md`.

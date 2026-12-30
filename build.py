@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Build a native Sensus package: python build.py package."""
+"""Build a native Sensus package, or a USB VBF: python build.py usb XX [PART]."""
+import argparse
 from pathlib import Path
+import re
 import shutil
 import struct
 import subprocess
@@ -49,6 +51,8 @@ def package():
     conf = manifest.read_conf(str(HERE / "app.conf"))
     exe = tc.link(conf["ViewProcess"], objects, ["coredll", "qt"])
     pkg = HERE / "build" / "pkg"
+    if pkg.exists():
+        shutil.rmtree(pkg)
     pkg.mkdir(parents=True, exist_ok=True)
     shutil.copytree(HERE / "qml", pkg / "qml", dirs_exist_ok=True)
     shutil.copy2(exe, pkg)
@@ -59,9 +63,31 @@ def package():
         icon(pkg / name, size)
     manifest.write_manifest(conf, str(pkg / "ManifestFile.ini"))
     print(f"Built {pkg}")
+    return pkg
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", nargs="?", choices=("package", "usb"), default="package")
+    parser.add_argument("sw_version", nargs="?", help="USB update version: two uppercase letters")
+    parser.add_argument("part", nargs="?", help="USB software part number (default: 31667039)")
+    args = parser.parse_args(argv)
+    if args.command == "usb":
+        if not args.sw_version or not re.fullmatch(r"[A-Z]{2}", args.sw_version):
+            parser.error("usb requires two uppercase version letters, for example: usb AB")
+        if args.part is not None and not re.fullmatch(r"[0-9]{8}", args.part):
+            parser.error("the USB software part number must contain exactly 8 digits")
+    elif args.sw_version is not None or args.part is not None:
+        parser.error("version letters and the software part number are only valid with usb")
+    pkg = package()
+    if args.command == "usb":
+        conf = manifest.read_conf(str(HERE / "app.conf"))
+        subprocess.check_call([
+            sys.executable, str(HERE / "ihu" / "vbf.py"), "pack", str(pkg), str(HERE / "build" / "usb"),
+            "--sw-version", args.sw_version, "--part", args.part or "31667039",
+            "--app-version", conf["VersionName"],
+        ])
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in ([], ["package"]):
-        sys.exit(__doc__)
-    package()
+    main()

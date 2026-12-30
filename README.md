@@ -44,6 +44,25 @@ package is written to `build/pkg/`. The package ID is a development placeholder,
 not a reserved ID. See the [development notes](DEVELOPMENT.md) for build
 details, trip history, diagnostics and the vehicle data interface.
 
+## USB installation package
+
+```sh
+python build.py usb AB
+```
+
+This builds the app and writes a self-checked VBF to `build/usb/`. `AB` is an
+example USB update version, not the app version: choose new two-uppercase-letter
+versions for subsequent installations. The default USB software part number is
+`31667039`; an alternative is explicit, for example `python build.py usb AC 32218469`.
+These defaults follow the referenced community app, not verified compatibility
+with your car.
+
+On compatible Sensus units the app-only VBF uses the USB/Gracenote update path;
+SPAppstore does not need to be installed first. **This project's USB installation
+has not been tested on hardware.** Verify the package ID is unused and read the
+[USB installation precautions](DEVELOPMENT.md#usb-installation) before installing.
+Units requiring signed packages are not supported by this unsigned packager.
+
 ## Licence
 
 [PolyForm Noncommercial 1.0.0](LICENSE.md). The native shell and build tools
