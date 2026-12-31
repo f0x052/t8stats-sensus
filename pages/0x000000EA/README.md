@@ -6,10 +6,17 @@ energy source's active distance, with persistent trip history and diagnostics.
 
 ## Features
 
-- Separate petrol and electricity averages, incoming battery energy and net
-  energy use. These calculations require suitable input readings.
+- Separate petrol (L/100 km) and electricity (kWh/100 km) averages based on each
+  source's active distance. Both can count the same distance; stationary
+  consumption adds fuel or energy but no distance.
+- Separate incoming battery energy, including regeneration and other charging,
+  and net energy use. The incoming/used ratio is not braking efficiency.
+  These calculations require suitable input readings.
 - Current trip and five previous trips, with persistent totals and per-trip
   min/max ranges for changing diagnostic readings.
+  Recording continues while browsing history or while the running app's tile
+  is collapsed. Trips resume after restart without counting time when the app
+  was closed.
 - Frozen diagnostic pages for photographs, including an experimental read-only
   native Sensus reader isolated in a helper process with failure reporting.
 - Page 6 compares QtVictoriaIF and independent AppSettingLib raw current/average
@@ -30,6 +37,10 @@ The ID changed because the old ID is also used by Engine Monitor. Verify the new
 ID is unused on your unit before installation. This installs separately and
 does not import the old ID's trip history. The obsolete package is no longer
 distributed by this catalog.
+
+Version 0.1.11 was the initial catalog release under ID `0x000000E7` (version
+code 5). It is now obsolete and is retained only as documentation history in
+the [changelog](CHANGELOG.md), not as an available package or catalog entry.
 
 The native target is Windows CE ARM with Qt on SPA Sensus. The reconstructed
 native interface is documented for IHU 3.2 but has not been verified in this
